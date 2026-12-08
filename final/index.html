@@ -1,0 +1,122 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>shareMyParts</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script type="module" src="main.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div id="topBar">
+      <p id="infoButton" class="pulse">info</p>
+      <a id="title" href="">Share My Parts</a>
+      <p id="loginButton">login</p>
+    </div>
+
+    <!-- info dialog -->
+    <dialog id="info">
+      <button class="closeButton">x</button>
+      <p>Log the extra tools or parts you have, or the ones you need.</p>
+      <p>Click anywhere on the page to add a tool you have or ask for a tool you need.</p>
+    </dialog>
+
+    <dialog id="login">
+      <button class="closeButton">x</button>
+      <label for="loginEmail">Email</label>
+      <input type="email" class="toolTextInput" id="loginEmail" />
+      <label for="loginPass">Password</label>
+      <input type="password" class="toolTextInput" id="loginPass" />
+      <button id="loginSubmit">login</button>
+      <button id="signupSubmit">sign up</button>
+    </dialog>
+
+    <dialog id="contactInfo">
+      <p id = "contactInfoText"></p>
+    </dialog>
+    <!-- item info -->
+    <dialog id="itemInfo">
+      <p id="itemInfoText"></p>
+    </dialog>
+
+
+    <!-- <div id="popup-overlay"> -->
+    <dialog id="popup">
+      <button class="closeButton">x</button>
+      <p id="loginNotice"  >please login to start</p>
+      <div id="formContent">
+        <div id="toggle">
+          <input type="radio" name="status" id="Ihave" value="have" checked />
+          <label for="Ihave">I have</label>
+          <input type="radio" name="status" id="INeed" value="need" />
+          <label for="INeed">I need</label>
+        </div>
+
+        <label for="username">Your Name</label>
+        <input
+          type="text"
+          class="toolTextInput"
+          id="username"
+          placeholder="name"
+          autofocus
+        />
+        <label for="email">Your Email</label>
+        <input
+          type="text"
+          class="toolTextInput"
+          id="email"
+          placeholder="email"
+        />
+
+        <label for="toolname">Tool Name</label>
+        <input
+          type="text"
+          class="toolTextInput"
+          id="toolname"
+          placeholder="tool name"
+        />
+        <label for="quantity">Quantity</label>
+        <select class="toolTextInput" id="quantity">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+          <option value="8">8</option>
+          <option value="9">9</option>
+          <option value="10">10</option>
+          <option value="10+">10+</option>
+        </select>
+        <!-- <input type="checkbox" id="Ihave" value="have" />
+      <label for="Ihave">I have</label><br />
+
+      <input type="checkbox" id="INeed" value="need" />
+      <label for="INeed">I need</label> <br /> -->
+
+        <!-- //file upload -->
+        <label for="toolPic"
+          >Tool picture <span class="optional">(optional)</span></label
+        >
+        <input type="file" id="toolPic" accept=".jpg, .jpeg, .png" />
+
+        <button id="submitButton">submit</button>
+      </div>
+    </dialog>
+    <!-- </div> -->
+
+    <div id="mainCanvas">
+      <div id="logs">
+        <!-- <p>logs</p> -->
+      </div>
+    </div>
+  </body>
+</html>

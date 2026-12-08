@@ -1,0 +1,305 @@
+html,
+body {
+  /* overflow: hidden; */
+  overflow-x: hidden;
+
+  height: 100%;
+  margin: 0px;
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace;
+
+  /* font-family: "Arial Narrow", Arial, sans-serif; */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#topBar {
+  width: 30vw;
+  height: 5vh;
+  font-size: 15px;
+
+  /* padding: 2px; */
+  padding-left: 3vw;
+  padding-right: 3vw;
+  margin: 2vh;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  border: 0.5px solid rgb(65, 65, 65);
+  align-items: center;
+  border-radius: 10px;
+}
+#title {
+  color: rgb(56, 56, 56);
+  text-decoration: none;
+}
+p {
+  color: rgb(56, 56, 56);
+}
+#add-tool {
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 50vh;
+  left: 50vw;
+}
+.button {
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace;
+  /* font-family: "Arial Narrow", Arial, sans-serif; */
+}
+
+#infoButton,
+#loginButton {
+  font-size: 10px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+#info,
+#login {
+  /* margin: 0;
+  position: relative; */
+  background: white;
+  padding: 20px;
+  width: 220px;
+  border: 1px rgb(174, 174, 174) solid;
+  font-size: 12px;
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace;
+  color: rgb(56, 56, 56);
+  outline: none;
+  height: fit-content;
+}
+
+#itemInfo {
+  position: fixed; /* left/top measured from the window, like clientX/Y */
+  margin: 0; /* turn off the default centering */
+  pointer-events: none; /* the window never "catches" the mouse */
+  z-index: 100;
+  border: 1px, rgb(141, 141, 141), dashed;
+  border-radius: 5px;
+  outline: none;
+  font-size: 10px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  padding-left: 10px;
+  padding-right: 10px;
+  white-space: pre-line;
+}
+#contactInfo {
+  position: fixed; /* left/top measured from the window, like clientX/Y */
+  margin: 0; /* turn off the default centering */
+  pointer-events: none; /* the window never "catches" the mouse */
+  z-index: 100;
+  border: 1px, rgb(141, 141, 141), dashed;
+  border-radius: 5px;
+  outline: none;
+  font-size: 10px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  padding-left: 10px;
+  padding-right: 10px;
+  white-space: pre-line;
+}
+
+
+#toolImage,
+.toolImage {
+  cursor: auto; /* normal arrow, so it doesn't look clickable */
+}
+
+#popup {
+  margin: 0;
+  position: relative;
+  background: white;
+  padding: 20px;
+  width: 220px;
+  border: 1px rgb(174, 174, 174) solid;
+  font-size: 12px;
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace;
+  color: rgb(56, 56, 56);
+  outline: none;
+  height: fit-content;
+  bottom: auto;
+}
+
+#formContent {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+dialog::backdrop {
+  background: transparent;
+  backdrop-filter: blur(4px);
+}
+/* only use flex when open, otherwise it won't hide when closed */
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* form elements don't use the page font by default */
+#popup input,
+#popup select,
+#popup button,
+#login input,
+#login button {
+  font: inherit;
+}
+
+.toolTextInput {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px;
+  margin-bottom: 6px;
+  border: 1px solid rgb(174, 174, 174);
+}
+
+.closeButton {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 16px;
+  color: rgb(150, 150, 150);
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  color: black;
+}
+
+/* I have / I need toggle */
+#toggle {
+  display: flex;
+  border: 1px solid black;
+  margin-top: 12px;
+  margin-bottom: 10px;
+}
+
+#toggle input {
+  display: none;
+}
+
+#toggle label {
+  flex: 1;
+  text-align: center;
+  padding: 4px;
+  cursor: pointer;
+}
+
+#toggle input:checked + label {
+  background: rgb(27, 27, 27);
+  color: white;
+}
+
+.optional {
+  color: rgb(170, 170, 170);
+}
+
+#signupSubmit,
+#loginSubmit,
+#submitButton {
+  margin-top: 8px;
+  padding: 4px;
+  background: white;
+  border: 1px solid black;
+  cursor: pointer;
+}
+
+#signupSubmit,
+#loginSubmit,
+#submitButton:hover {
+  background: black;
+  color: white;
+}
+#mainCanvas {
+  height: 90vh;
+  width: 100vw;
+  background: rgb(255, 255, 255);
+  position: relative;
+  /* overflow: hidden; */
+}
+
+#logs {
+  /* position: fixed;
+  display: flex; */
+  width:300px;;
+  flex-direction: row;
+  background: rgb(255, 255, 255);
+  padding: 20px;
+  border: 0px rgb(255, 255, 255) solid;
+}
+
+#logs p {
+  font-size: 10px;
+  color: rgb(73, 73, 73);
+}
+
+.logName {
+  /* cursor: help; */
+  text-decoration: underline dotted;
+}
+
+.multiply {
+  mix-blend-mode: multiply;
+  transition: all 0.3s ease;
+}
+
+.toolImage:hover {
+  position: absolute;
+  content: none;
+  /* display: inline-block; */
+  /* left: 0px; */
+  /* top: 0px; */
+  /* padding: 5px; */
+  /* background-color: black; */
+  /* color: white; */
+}
+
+.deleteButton {
+  font-size: 8px;
+  margin-top: 8px;
+  padding: 2px;
+  background: white;
+  border: 1px solid rgb(73, 73, 73);
+  cursor: pointer;
+  margin: 4px;
+  padding-left: 4px;
+  padding-right: 4px;
+  border-radius: 5px;
+}
+.deleteButton:hover {
+  background: rgb(73, 73, 73);
+  color: white;
+}
+
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.5);
+  }
+  75% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
