@@ -25,6 +25,11 @@ async function showLogs() {
     nameSpan.textContent = row.name;
     // nameSpan.title = row.email; // shows the email on hover
     nameSpan.className = "logName";
+    if (row.have) {
+      nameSpan.classList.add("blue");
+    } else {
+      nameSpan.classList.add("red");
+    }
 
     nameSpan.addEventListener("mouseenter", (ev) => {
       let contactInfoText = (document.getElementById(
@@ -102,12 +107,12 @@ async function showImages(row) {
   let canvas = document.getElementById("mainCanvas");
   console.log(canvas.offsetWidth);
 
-  let logbox =  document.getElementById("logs")
+  let logbox = document.getElementById("logs");
 
   let minLeft = logbox.offsetLeft + logbox.offsetWidth;
   let maxLeft = canvas.offsetWidth - w;
   let maxTop = canvas.offsetHeight - w;
-  img.style.left = minLeft+ Math.random() * (maxLeft-minLeft) + "px";
+  img.style.left = minLeft + Math.random() * (maxLeft - minLeft) + "px";
   img.style.top = Math.random() * maxTop + "px";
 
   let itemInfo = document.getElementById("itemInfo");
@@ -189,6 +194,11 @@ window.onload = async () => {
     document.getElementById("email").value = myUser ? myUser.email : "";
   });
 
+  let clearFileBtn = document.getElementById("clearFileBtn");
+  clearFileBtn.addEventListener("click", () => {
+    let toolPic = document.getElementById("toolPic");
+    toolPic.value = ""; // Clears the selected file(s))
+  });
   // get submited data
   let submit = document.getElementById("submitButton");
   submit.addEventListener("click", async () => {
@@ -203,7 +213,7 @@ window.onload = async () => {
 
     //upload the info to supabase table
     let { error } = await database.from("tool-list").insert({
-      name: document.getElementById("username").value,
+      name: document.getElementById("yourName").value,
       email: document.getElementById("email").value,
       toolName: document.getElementById("toolname").value,
       quantity: document.getElementById("quantity").value,
@@ -217,6 +227,12 @@ window.onload = async () => {
       imagePath = null;
       // Handle error
     }
+    //reset all field
+    document.getElementById("toolPic").value = "";
+    document.getElementById("yourName").value = "";
+    document.getElementById("toolname").value = "";
+    document.getElementById("quantity").value = "1"; // a <select>, so reset to the first option
+    document.getElementById("toolPic").value = "";
 
     await showLogs();
 

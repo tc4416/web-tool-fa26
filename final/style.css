@@ -179,7 +179,8 @@ dialog[open] {
 /* I have / I need toggle */
 #toggle {
   display: flex;
-  border: 1px solid black;
+  border: 1px solid rgb(64, 64, 64);
+  border-radius: 3px;;
   margin-top: 12px;
   margin-bottom: 10px;
 }
@@ -196,7 +197,7 @@ dialog[open] {
 }
 
 #toggle input:checked + label {
-  background: rgb(27, 27, 27);
+  background: rgb(72, 72, 72);
   color: white;
 }
 
@@ -210,14 +211,14 @@ dialog[open] {
   margin-top: 8px;
   padding: 4px;
   background: white;
-  border: 1px solid black;
+  border: 1px solid rgb(77, 77, 77);
   cursor: pointer;
 }
 
 #signupSubmit,
 #loginSubmit,
 #submitButton:hover {
-  background: black;
+  background: rgb(47, 47, 47);
   color: white;
 }
 #mainCanvas {
@@ -303,3 +304,9 @@ dialog[open] {
   }
 }
 
+.red{
+  color: rgb(245, 121, 121);
+}
+.blue{
+  color: rgb(104, 162, 116);
+}
